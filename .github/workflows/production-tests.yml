@@ -17,3 +17,11 @@ jobs:
       - run: python -m pytest tests/production -q
       - run: node --test tests/*.test.mjs
       - run: python tests/test_local_mcp.py
+      - run: npm ci
+        working-directory: web
+      - run: node --test src/domain.test.mjs
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: web

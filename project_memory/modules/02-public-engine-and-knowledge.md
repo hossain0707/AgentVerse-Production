@@ -47,3 +47,8 @@ The service worker caches only the app shell, not AI inference. Running offline 
 ## Core test commands
 
 `node --test tests/*.test.mjs`; browser DOM tests: `python tests/test_browser_ui.py` with its documented dependencies (the 2026-10-09 release test mocked cloud inference and storage). Add specific tests for new retrieval logic, backup migration, XSS handling, per-document caps and real cloud fallback behavior before new marketing claims.
+
+## Production copy lifecycle — 2026-12-30
+Separate web/src frontend now uses dedicated Supabase private knowledge, lessons, tasks
+and assessments. Bounded lexical context builder and session-only user Groq key execution
+are implemented. Original browser-local beta remains untouched. See RELEASE_STATUS.md.

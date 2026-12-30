@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/domain.test.mjs"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,7 @@
   "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
+    "lucide-react": "1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

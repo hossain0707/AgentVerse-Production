@@ -14,3 +14,10 @@ Hosted preview created: dedicated free Supabase project and Vercel Hobby static 
 See web/README.md for resource IDs, URL, tests and outstanding onboarding limits.
 Initial Vercel deploy failed due inherited web root with prebuilt files; corrected root
 and deployed dist successfully. Database role assertions passed; test records rolled back.
+
+Lifecycle release: rebuilt UI around all ten original districts; added RLS-backed
+knowledge/lessons/tasks/assessments and career inquiries. SQL isolation assertions passed
+and rolled back all test records. 5 API + 4 domain + 18 Node tests and MCP passed.
+Live browser checked world, catalogue, existing Hossain profile, Escape/focus and private
+module auth boundary. BYOK Groq flow not live-tested without key. Supabase advisory
+reports disabled leaked-password protection. No production certification claim.

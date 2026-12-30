@@ -1,0 +1,53 @@
+begin;
+insert into auth.users(id,email) values
+('00000000-0000-4000-8000-000000000011','alice-lifecycle-test@example.invalid'),
+('00000000-0000-4000-8000-000000000012','bob-lifecycle-test@example.invalid');
+do $$
+declare aid uuid; request_id uuid; n integer; blocked boolean;
+begin
+perform set_config('role','authenticated',true);
+perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000011',true);
+aid:=public.create_marketplace_agent('Lifecycle test','Researcher','Temporary','Research','Private instructions');
+insert into public.agent_knowledge(agent_id,title,content) values(aid,'Private reference','Private source');
+insert into public.agent_lessons(agent_id,title,content) values(aid,'Lesson one','Evidence before conclusions');
+insert into public.agent_assessments(agent_id,skill,evidence,score) values(aid,'Writing','Owner rubric',80);
+insert into public.agent_tasks(agent_id,instruction,output,source) values(aid,'Test task','External output','external');
+select count(*) into n from public.agent_knowledge where agent_id=aid;
+if n<>1 then raise exception 'Owner knowledge missing'; end if;
+update public.marketplace_listings set published=true where id=aid;
+perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000012',true);
+select count(*) into n from public.agent_knowledge where agent_id=aid;
+if n<>0 then raise exception 'Knowledge leaked'; end if;
+select count(*) into n from public.agent_lessons where agent_id=aid;
+if n<>0 then raise exception 'Lessons leaked'; end if;
+select count(*) into n from public.agent_assessments where agent_id=aid;
+if n<>0 then raise exception 'Assessments leaked'; end if;
+select count(*) into n from public.agent_tasks where agent_id=aid;
+if n<>0 then raise exception 'Tasks leaked'; end if;
+blocked:=false;
+begin insert into public.agent_knowledge(agent_id,title,content) values(aid,'Injected','Cross-owner injection');
+exception when insufficient_privilege then blocked:=true; end;
+if not blocked then raise exception 'Cross-owner knowledge injection permitted'; end if;
+blocked:=false;
+begin insert into public.agent_engagements(agent_id,message,kind,status) values(aid,'Fake approved','hire','accepted');
+exception when insufficient_privilege then blocked:=true; end;
+if not blocked then raise exception 'Requester forged acceptance'; end if;
+insert into public.agent_engagements(agent_id,message,kind) values(aid,'Request to hire','hire') returning id into request_id;
+update public.agent_engagements set status='accepted' where id=request_id;
+get diagnostics n=row_count;
+if n<>0 then raise exception 'Requester self-approved'; end if;
+perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000011',true);
+update public.agent_engagements set status='accepted' where id=request_id;
+get diagnostics n=row_count;
+if n<>1 then raise exception 'Owner cannot accept inquiry'; end if;
+perform set_config('role','anon',true);
+select count(*) into n from public.marketplace_listings where id=aid;
+if n<>1 then raise exception 'Published listing not visible'; end if;
+blocked:=false;
+begin perform 1 from public.agent_knowledge where agent_id=aid;
+exception when insufficient_privilege then blocked:=true; end;
+if not blocked then raise exception 'Anonymous can query private knowledge'; end if;
+perform set_config('role','postgres',true);
+end $$;
+rollback;
+select 'PASS: lifecycle privacy, injection prevention, inquiry approval and anonymous boundaries. All test records rolled back.' as verification;

@@ -29,3 +29,8 @@ abuse/load/security reviews remain. No fake listings or skills were seeded.
 
 Treat this as a development preview, not a completed commercial marketplace. Cloudflare
 hosting was blocked at browser sign-in verification; original Cloudflare site unchanged.
+
+
+Lifecycle update: see ../docs/production/RELEASE_STATUS.md. Source now split into
+World.jsx (interactive map), main.jsx (workspace), domain.mjs (context and passport),
+client.mjs (auth/data) and style.css. Run npm test and npm run build.

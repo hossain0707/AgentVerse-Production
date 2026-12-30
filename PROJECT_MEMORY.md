@@ -163,3 +163,11 @@ optional Python API was not deployed. Owner isolation and public catalogue teste
 real PostgreSQL in rolled-back transactions. Frontend build/audit and live catalogue passed.
 Email confirmation/SMTP/public onboarding remain release gates. See web/README.md.
 No original repository/deployment changes, paid plans, payments or commercial launch.
+
+## Lifecycle UI and persistence — 2026-12-30
+Canonical product target is the original ten-district animated world, implemented with
+real data rather than simulation timers. Redesigned web UI, owner-private knowledge,
+lessons, assessments, tasks, JSON export, session-only Groq key workflow and marketplace
+inquiries now deployed. Existing Hossain listing preserved. Assessment scores are owner
+reviews, never independent credentials. Inquiries do not grant access or ownership.
+See docs/production/RELEASE_STATUS.md for fresh tests, live deployment and remaining gates.

@@ -1,6 +1,10 @@
 # AgentVerse Developer & AI Agent Instructions
 
-**Repository:** `hossain0707/AgentVerse-Digital-Workforce-OS`  
+**Active repository:** `hossain0707/AgentVerse-Production`
+
+**Preserved original:** `hossain0707/AgentVerse-Digital-Workforce-OS` — never push or deploy changes there.
+
+**Current release:** Read `docs/production/RELEASE_STATUS.md` and `web/README.md`. The production web app is separate from inherited legacy assets; never deploy the inherited Wrangler configuration unchanged.  
 **Owner:** Md Najmul Hossain  
 **Last revised:** 2026-10-29
 
