@@ -155,8 +155,11 @@ Long-term roadmap: real customer accounts, employer/tenant isolation, durable en
 
 **Source-of-truth hierarchy:** actual source, live deployment and test results > current canonical memory > historical dated memory > speculative roadmap. Never imply this file updates automatically.
 
-
-## GitHub API import
-Code uploaded to AgentVerse-Production via new API commits; direct Git push unavailable.
-Original ancestry is retained in history/AgentVerse-Production.bundle.base64, rather than
-as ancestors of the API-created branch. No deployment performed.
+## Hosted development preview — 2026-12-30
+Created dedicated AgentVerse Supabase project uiruzglzulgxnmpvszre in Seoul on the free
+hossain0707 organization, and Vercel Hobby project agentverse-marketplace. Live preview:
+https://agentverse-marketplace-rho.vercel.app . Website uses Supabase managed Data API/RLS;
+optional Python API was not deployed. Owner isolation and public catalogue tested against
+real PostgreSQL in rolled-back transactions. Frontend build/audit and live catalogue passed.
+Email confirmation/SMTP/public onboarding remain release gates. See web/README.md.
+No original repository/deployment changes, paid plans, payments or commercial launch.

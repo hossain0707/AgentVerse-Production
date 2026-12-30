@@ -10,8 +10,7 @@ local MCP integration passed. PostgreSQL and real identity infrastructure remain
 Full pytest collection was blocked by the inherited browser test's missing Chromium binary.
 This is not a passing full suite; production-specific tests passed separately.
 
-
-## GitHub API import
-Code uploaded to AgentVerse-Production via new API commits; direct Git push unavailable.
-Original ancestry is retained in history/AgentVerse-Production.bundle.base64, rather than
-as ancestors of the API-created branch. No deployment performed.
+Hosted preview created: dedicated free Supabase project and Vercel Hobby static frontend.
+See web/README.md for resource IDs, URL, tests and outstanding onboarding limits.
+Initial Vercel deploy failed due inherited web root with prebuilt files; corrected root
+and deployed dist successfully. Database role assertions passed; test records rolled back.
