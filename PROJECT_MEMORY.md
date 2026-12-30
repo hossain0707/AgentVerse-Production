@@ -171,3 +171,6 @@ lessons, assessments, tasks, JSON export, session-only Groq key workflow and mar
 inquiries now deployed. Existing Hossain listing preserved. Assessment scores are owner
 reviews, never independent credentials. Inquiries do not grant access or ownership.
 See docs/production/RELEASE_STATUS.md for fresh tests, live deployment and remaining gates.
+Career events are now database-generated and append-only for client roles, including
+history of record edits/deletion. Listing identity/date metadata and inquiry acceptance
+are protected by column grants. No actual rights transfer or payment is implied.

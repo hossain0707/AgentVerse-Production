@@ -21,3 +21,5 @@ and rolled back all test records. 5 API + 4 domain + 18 Node tests and MCP passe
 Live browser checked world, catalogue, existing Hossain profile, Escape/focus and private
 module auth boundary. BYOK Groq flow not live-tested without key. Supabase advisory
 reports disabled leaked-password protection. No production certification claim.
+Additional hardening: append-only private career events via locked-down trigger; protected
+listing identity/date and inquiry status column grants. PostgreSQL assertion checks passed.
